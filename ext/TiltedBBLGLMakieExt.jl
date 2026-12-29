@@ -1,3 +1,28 @@
+module TiltedBBLGLMakieExt
+
+using GLMakie
+using NCDatasets: NCDataset
+using Oceananigans: Center, Face, prettytime, xnodes, ynodes, znodes
+using TiltedBBL
+import TiltedBBL: visualize_midplane, visualize_isosurface
+
+"""
+    resample_z(field, z, z_even)
+
+Linearly interpolate a 3D field from the stretched heights `z` onto the
+evenly spaced heights `z_even`, which 3D contours require.
+"""
+function resample_z(field, z, z_even)
+    out = similar(field, size(field, 1), size(field, 2), length(z_even))
+    for (k, height) in enumerate(z_even)
+        below = clamp(searchsortedlast(z, height), 1, length(z) - 1)
+        weight = (height - z[below]) / (z[below + 1] - z[below])
+        @views out[:, :, k] .=
+            (1 - weight) .* field[:, :, below] .+ weight .* field[:, :, below + 1]
+    end
+    return out
+end
+
 """
     visualize_midplane(nc_path, grid, cfg::TiltedBBLConfig; output_dir=".")
 
@@ -87,19 +112,22 @@ function visualize_isosurface(nc_path, grid, cfg::TiltedBBLConfig; output_dir = 
     ds = NCDataset(nc_path, "r")
     times = collect(ds["time"])
 
-    fig = Figure(resolution = (1200, 800))
+    fig = Figure(size = (1200, 800))
     ax = Axis3(fig[1, 1];
         perspectiveness = 0.9,
         xlabel = "x (m)", ylabel = "y (m)", zlabel = "z (m)",
-        limits = (0, Lx, 0, Ly, -Lz, 0)
+        limits = (0, Lx, 0, Ly, 0, Lz)
     )
 
     xr = 0 .. Lx
     yr = 0 .. Ly
-    zr = -Lz .. 0
+
+    z = collect(znodes(grid, Center()))
+    z_even = range(first(z), last(z); length = length(z))
+    zr = first(z) .. last(z)
 
     niso = Observable(1)
-    V3D = @lift ds["V"][:, :, :, $niso]
+    V3D = @lift resample_z(ds["V"][:, :, :, $niso], z, z_even)
 
     levels = range(-0.06, 0.06; length = 3)
     contour!(ax, xr, yr, zr, V3D;
@@ -119,4 +147,6 @@ function visualize_isosurface(nc_path, grid, cfg::TiltedBBLConfig; output_dir = 
 
     close(ds)
     return (; mp4 = mp4_path)
+end
+
 end

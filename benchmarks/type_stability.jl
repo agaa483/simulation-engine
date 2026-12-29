@@ -6,7 +6,8 @@
 # output indicate performance problems.
 #
 # Usage:
-#   julia --project=.. benchmarks/type_stability.jl
+#   julia --project=benchmarks -e 'using Pkg; Pkg.develop(path="."); Pkg.instantiate()'
+#   julia --project=benchmarks benchmarks/type_stability.jl
 # ============================================================
 
 using TiltedBBL

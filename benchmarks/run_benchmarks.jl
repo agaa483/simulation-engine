@@ -5,7 +5,8 @@
 # allocations for each function in the package.
 #
 # Usage:
-#   julia --project=.. benchmarks/run_benchmarks.jl
+#   julia --project=benchmarks -e 'using Pkg; Pkg.develop(path="."); Pkg.instantiate()'
+#   julia --project=benchmarks benchmarks/run_benchmarks.jl
 # ============================================================
 
 using TiltedBBL

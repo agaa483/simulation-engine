@@ -1,0 +1,32 @@
+# Small, short run for tests and quick checks
+
+[grid]
+Lx = 200.0
+Ly = 100.0
+Lz = 100.0
+Nx = 16
+Ny = 8
+Nz = 16
+refinement = 1.8
+stretching = 10.0
+
+[physics]
+theta_deg = 3.0
+N2 = 1e-5
+V_inf = 0.1
+z0 = 0.1
+kappa_vk = 0.4
+nu = 1e-4
+kappa = 1e-4
+f = 1e-4
+
+[simulation]
+stop_time_days = 0.01         # about 14 minutes of simulated time
+max_dt_change = 1.1
+cfl = 0.7
+progress_interval = 20
+output_interval_minutes = 2
+
+[output]
+filename = "tilted_bbl_small.nc"
+overwrite_existing = true

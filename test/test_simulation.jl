@@ -43,4 +43,20 @@
         @test haskey(simulation.callbacks, :progress)
         @test haskey(simulation.output_writers, :fields)
     end
+
+    @testset "short run from start to finish" begin
+        small = load_config(joinpath(@__DIR__, "..", "configs", "small.toml"))
+        output_dir = mktempdir()
+        simulation = run_simulation(small; output_dir)
+
+        @test time(simulation) ≈ small.simulation.stop_time_days * 86400
+        @test isfinite(maximum(abs, simulation.model.velocities.w))
+
+        NCDataset(joinpath(output_dir, small.output.filename)) do ds
+            @test issubset(["u", "V", "w", "B", "ωy"], keys(ds))
+            @test size(ds["V"])[1:3] == (small.grid.Nx, small.grid.Ny, small.grid.Nz)
+            @test length(ds["time"]) > 1
+            @test all(isfinite, ds["V"][:, :, :, end])
+        end
+    end
 end

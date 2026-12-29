@@ -68,13 +68,13 @@ struct TiltedBBLConfig
 end
 
 """
-    load_config(path::String) -> TiltedBBLConfig
+    load_config(path) -> TiltedBBLConfig
 
 Load a TOML config file and pack values into typed structs.
 This is the only place where we touch the untyped Dict{String, Any}.
 After this function, everything is fully typed.
 """
-function load_config(path::String)
+function load_config(path::AbstractString)
     raw = TOML.parsefile(path)
 
     g = raw["grid"]

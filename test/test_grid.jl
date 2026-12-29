@@ -9,9 +9,9 @@
     end
 
     @testset "domain extents" begin
-        @test grid.Lx == gc.Lx
-        @test grid.Ly == gc.Ly
-        @test grid.Lz == gc.Lz
+        @test grid.Lx ≈ gc.Lx
+        @test grid.Ly ≈ gc.Ly
+        @test grid.Lz ≈ gc.Lz
     end
 
     @testset "vertical stretching" begin
@@ -21,10 +21,11 @@
             @test z_nodes[i] > z_nodes[i-1]
         end
 
-        # All z nodes should be within the domain
+        # The bottom is at z = 0 and the finest cells sit next to it
         z_faces = znodes(grid, Face())
-        @test minimum(z_faces) >= -gc.Lz
-        @test maximum(z_faces) <= 0.0
+        @test first(z_faces) ≈ 0.0 atol=1e-10
+        @test last(z_faces) ≈ gc.Lz
+        @test argmin(diff(z_faces)) == 1
     end
 
     @testset "topology" begin

@@ -14,8 +14,7 @@ function build_model(grid, cfg::TiltedBBLConfig)
     bcs = setup_boundary_conditions(grid, pc, zhat)
     B_inf, V_inf_field = setup_background_fields(pc, zhat)
 
-    model = NonhydrostaticModel(;
-        grid,
+    model = NonhydrostaticModel(grid;
         buoyancy,
         coriolis,
         closure,
@@ -108,16 +107,15 @@ function setup_simulation(model, grid, cfg::TiltedBBLConfig; output_dir = ".")
 end
 
 """
-    run_simulation(config_path; output_dir=".")
+    run_simulation(config; output_dir=".")
 
-Full pipeline: load config, build grid, build model,
-set initial conditions, and run the simulation.
+Full pipeline: build grid, build model, set initial conditions,
+and run the simulation. `config` is a `TiltedBBLConfig` or a path
+to a TOML file.
 
 Returns the simulation object after completion.
 """
-function run_simulation(config_path; output_dir = ".")
-    cfg = load_config(config_path)
-
+function run_simulation(cfg::TiltedBBLConfig; output_dir = ".")
     grid = build_grid(cfg.grid)
     model = build_model(grid, cfg)
     set_initial_conditions!(model, grid)
@@ -127,3 +125,6 @@ function run_simulation(config_path; output_dir = ".")
 
     return simulation
 end
+
+run_simulation(config_path::AbstractString; kwargs...) =
+    run_simulation(load_config(config_path); kwargs...)

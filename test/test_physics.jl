@@ -17,7 +17,10 @@
     @testset "coriolis" begin
         _, zhat = setup_buoyancy(pc)
         coriolis = setup_coriolis(pc, zhat)
-        @test coriolis.f == pc.f
+        # f is split along the tilted rotation axis
+        @test coriolis.fx ≈ pc.f * sind(pc.theta_deg)
+        @test coriolis.fy ≈ 0.0
+        @test coriolis.fz ≈ pc.f * cosd(pc.theta_deg)
     end
 
     @testset "drag functions" begin
