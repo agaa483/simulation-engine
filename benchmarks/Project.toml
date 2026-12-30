@@ -1,6 +1,5 @@
 [deps]
 BenchmarkTools = "6e4b80f9-dd63-53aa-95a3-0cdb28fa8baf"
-InteractiveUtils = "b77e0a4c-d291-57a0-90e8-8db25a27a240"
 Oceananigans = "9e8cae18-63c1-5223-a75c-80ca9d6e9a09"
 Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 TiltedBBL = "a1b2c3d4-e5f6-7890-abcd-ef1234567890"

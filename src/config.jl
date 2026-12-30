@@ -70,13 +70,17 @@ end
 """
     load_config(path) -> TiltedBBLConfig
 
-Load a TOML config file and pack values into typed structs.
-This is the only place where we touch the untyped Dict{String, Any}.
-After this function, everything is fully typed.
+Load a TOML config file into typed structs.
 """
-function load_config(path::AbstractString)
-    raw = TOML.parsefile(path)
+load_config(path::AbstractString) = parse_config(TOML.parsefile(path))
 
+"""
+    parse_config(raw::AbstractDict) -> TiltedBBLConfig
+
+Pack untyped settings into typed structs. This is the only place that
+touches the untyped values; everything after it is fully typed.
+"""
+function parse_config(raw::AbstractDict)
     g = raw["grid"]
     grid = GridConfig(
         Float64(g["Lx"]),

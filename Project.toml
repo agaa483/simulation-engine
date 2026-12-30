@@ -3,6 +3,10 @@ uuid = "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
 version = "0.1.0"
 
 [deps]
+Distributed = "8ba89e20-285c-5b6f-9357-94700520ee1b"
+HTTP = "cd3eb016-35fb-5094-929b-558a96fad6f3"
+JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
+LibPQ = "194296ae-ab2e-5f79-8cd4-7183a0a5a0d1"
 NCDatasets = "85f8d34a-cbdd-5861-8df4-14fed0d494ab"
 Oceananigans = "9e8cae18-63c1-5223-a75c-80ca9d6e9a09"
 Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
@@ -16,6 +20,9 @@ TiltedBBLGLMakieExt = "GLMakie"
 
 [compat]
 GLMakie = "0.13"
+HTTP = "1.10"
+JSON3 = "1.14"
+LibPQ = "1.16"
 NCDatasets = "0.14"
 Oceananigans = "=0.105.4"
 julia = "1.10"
